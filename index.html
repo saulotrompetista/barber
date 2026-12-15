@@ -52,9 +52,6 @@ button,nav a[aria-current],.slots button[aria-pressed=true]{background:linear-gr
 .slots button[aria-pressed=true]{border:2px solid #fff}
 dialog{color:#fff}
 </style>
-<link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#000000">
-<link rel="apple-touch-icon" href="icon-192.png">
 </head>
 <body>
 <main>
@@ -69,7 +66,7 @@ dialog{color:#fff}
 <label>Serviço<select id="serv"></select></label>
 <label>Dia<input type="date" id="dia"></label>
 <div class="slots" id="slots"></div>
-<button id="marcar">Confirmar agendamento</button>
+<div style="display:flex;gap:10px;flex-wrap:wrap"><button id="marcar">Confirmar agendamento</button><button id="extra" type="button">Abrir Agenda Extra</button></div>
 <div class="msg" id="m1" role="status"></div>
 <h2>Meus horários</h2><div id="meus"></div></section>
 
@@ -110,14 +107,15 @@ $('serv').add(new Option(n+' (R$ '+p+')',i))});
 const iso=d=>new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10);
 const br=s=>s.split('-').reverse().join('/');
 $('dia').min=$('dia').value=iso(new Date());
-let hora=null;
+let hora=null,extra=false;
 function slots(){
 hora=null;$('slots').textContent='';
 const dia=$('dia').value,wd=new Date(dia+'T12:00').getDay();
 if(!dia||wd===1){$('m1').textContent='Escolha um dia de terça a domingo.';return}
 $('m1').textContent='';
-const [abre,fecha]={0:[9,12],2:[10,18],3:[10,18],4:[10,19],5:[10,20],6:[10,20]}[wd];
-Array.from({length:fecha-abre},(_,i)=>String(abre+i).padStart(2,'0')+':00').forEach(h=>{
+if(extra&&wd===0){$('m1').textContent='A agenda extra funciona de terça a sábado, das 20h às 22h.';return}
+const [abre,fecha]=extra?[20,22]:{0:[9,12],2:[10,20],3:[10,20],4:[10,20],5:[10,20],6:[10,20]}[wd];
+Array.from({length:(fecha-abre)*2+(extra?1:0)},(_,i)=>String(abre+Math.floor(i/2)).padStart(2,'0')+(i%2?':30':':00')).forEach(h=>{
 const b=document.createElement('button');b.textContent=h;b.setAttribute('aria-pressed',false);
 b.disabled=new Date(dia+'T'+h)<new Date()||db.ag.some(a=>a.dia===dia&&a.h===h);
 b.onclick=()=>{hora=h;[...$('slots').children].forEach(x=>x.setAttribute('aria-pressed',x===b))};
@@ -127,6 +125,7 @@ $('meus').textContent='';
 if(!db.ag.length)row($('meus'),'Nenhum horário marcado','Escolha um serviço, um dia e uma hora acima.');
 db.ag.forEach((a,i)=>row($('meus'),a.s,br(a.dia)+' às '+a.h,'Cancelar',()=>{db.ag.splice(i,1);save();meus();slots()}))}
 $('dia').onchange=slots;
+$('extra').onclick=()=>{extra=!extra;$('extra').textContent=extra?'Voltar à agenda normal':'Abrir Agenda Extra';slots()};
 $('marcar').onclick=()=>{
 if(!db.user){$('m1').textContent='Faça seu cadastro antes de agendar (aba Cadastro).';return}
 if(!hora){$('m1').textContent='Escolha um horário.';return}
