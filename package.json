@@ -1,0 +1,16 @@
+{
+  "name": "barber",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node --env-file-if-exists=.env server/index.js",
+    "check": "node --check server/index.js"
+  },
+  "dependencies": {
+    "@supabase/server": "^1.10.0"
+  }
+}
