@@ -90,12 +90,6 @@ dialog{color:#fff}
 <dialog id="zoom" aria-label="Foto ampliada"><img id="grande" alt=""><form method="dialog"><button>Fechar</button></form></dialog>
 <nav><a href="#cortes">Cortes</a><a href="#agendar">Agendar</a><a href="#fotos">Fotos</a><a href="#sugestoes">Sugestões</a><a href="#cadastro">Cadastro</a></nav>
 <script>
-const SUPABASE_URL = 'https://trxfgsgislhyoseuiegm.supabase.co';
-const SUPABASE_KEY = 'sb_publishable_cYtquz6QgVkwfaRsBZo1Ow_FJYf8fnZ';
-
-// Inicializa a conexão
-const db = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-
 const $=id=>document.getElementById(id);
 const servicos=[["Barba & Pezinho", "", 50], ["Barba Terapia", "", 35], ["Combo Corte", "", 140], ["Combo Corte & Barba", "", 190], ["Combo Corte & Sobrancelha", "", 150], ["Corte", "", 50], ["Corte & Barba", "", 85], ["Corte & Sobrancelha", "", 60], ["Corte, Barba & Sobrancelha", "", 90], ["Hidratação", "", 20], ["Limpeza de Pele", "", 25], ["Pezinho", "", 15], ["Progressiva", "", 60], ["Relaxamento", "", 40], ["Sobrancelha", "", 10]];
 let db={user:null,ag:[],sug:[]};
